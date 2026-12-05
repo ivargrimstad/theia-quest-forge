@@ -5,12 +5,16 @@
   "description": "Quest Forge: a duck-themed tabletop RPG workbench built on the Eclipse Theia Platform",
   "workspaces": [
     "quest-forge",
-    "browser-app"
+    "browser-app",
+    "electron-app"
   ],
   "scripts": {
     "build": "npm run build --workspace quest-forge && npm run build --workspace browser-app",
     "start": "npm run start --workspace browser-app",
-    "watch": "npm run watch --workspace quest-forge"
+    "watch": "npm run watch --workspace quest-forge",
+    "build:electron": "npm run build --workspace quest-forge && npm run build --workspace electron-app",
+    "start:electron": "npm run start --workspace electron-app",
+    "package:electron": "npm run build --workspace quest-forge && npm run package --workspace electron-app"
   },
   "engines": {
     "node": ">=20"
@@ -23,6 +27,9 @@
     "node-pty@1.2.0-beta.12": true,
     "msgpackr-extract@3.0.7": true,
     "@theia/ffmpeg": false,
-    "puppeteer": false
+    "puppeteer": false,
+    "native-keymap@2.5.0": true,
+    "electron-winstaller": false,
+    "fsevents": false
   }
 }

@@ -1,0 +1,58 @@
+{
+  "private": true,
+  "name": "electron-app",
+  "productName": "Quest Forge",
+  "version": "0.1.0",
+  "description": "Quest Forge: a duck-themed tabletop RPG workbench built on the Eclipse Theia Platform",
+  "main": "lib/backend/electron-main.js",
+  "theia": {
+    "target": "electron",
+    "frontend": {
+      "config": {
+        "applicationName": "Quest Forge",
+        "defaultTheme": "quest-forge-pond",
+        "preferences": {
+          "files.enableTrash": false,
+          "security.workspace.trust.enabled": false,
+          "workbench.colorTheme": "quest-forge-pond",
+          "ai-features.chat.defaultChatAgent": "questforge-npc"
+        }
+      }
+    },
+    "backend": {
+      "config": {
+        "configurationFolder": ".quest-forge"
+      }
+    }
+  },
+  "dependencies": {
+    "@theia/ai-anthropic": "1.77.1",
+    "@theia/ai-chat": "1.77.1",
+    "@theia/ai-chat-ui": "1.77.1",
+    "@theia/ai-core": "1.77.1",
+    "@theia/core": "1.77.1",
+    "@theia/editor": "1.77.1",
+    "@theia/electron": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/markers": "1.77.1",
+    "@theia/messages": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "@theia/navigator": "1.77.1",
+    "@theia/output": "1.77.1",
+    "@theia/preferences": "1.77.1",
+    "@theia/workspace": "1.77.1",
+    "quest-forge": "0.1.0"
+  },
+  "devDependencies": {
+    "@theia/cli": "1.77.1",
+    "electron": "45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "scripts": {
+    "build": "theia build --mode production",
+    "build:dev": "theia build --mode development",
+    "start": "theia start",
+    "package": "npm run build && electron-builder",
+    "package:dir": "npm run build && electron-builder --dir"
+  }
+}

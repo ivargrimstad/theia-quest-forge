@@ -5,3 +5,6 @@ browser-app/lib/
 browser-app/src-gen/
 browser-app/gen-esbuild.*.mjs
 browser-app/.browserslistrc
+electron-app/src-gen/
+electron-app/gen-esbuild.*.mjs
+electron-app/dist/

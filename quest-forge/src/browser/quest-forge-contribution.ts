@@ -3,6 +3,10 @@ import { ApplicationShell, FrontendApplicationContribution, KeybindingContributi
 import { CommandContribution, CommandRegistry, MenuContribution, MenuModelRegistry, MessageService } from '@theia/core/lib/common';
 import { EditorManager } from '@theia/editor/lib/browser';
 import { FileService } from '@theia/filesystem/lib/browser/file-service';
+import { WorkspaceService } from '@theia/workspace/lib/browser';
+import { EnvVariablesServer } from '@theia/core/lib/common/env-variables';
+import URI from '@theia/core/lib/common/uri';
+import { SAMPLE_CAMPAIGN_HOME_PATH } from '../common/sample-campaign.js';
 import { parseDice } from '../common/dice.js';
 import { CampaignService } from './campaign-service.js';
 import { DiceLog } from './dice/dice-log.js';
@@ -22,8 +26,30 @@ export class QuestForgeContribution implements FrontendApplicationContribution, 
     @inject(FileService) protected readonly fileService: FileService;
     @inject(CampaignService) protected readonly campaign: CampaignService;
     @inject(ApplicationShell) protected readonly shell: ApplicationShell;
+    @inject(WorkspaceService) protected readonly workspaceService: WorkspaceService;
+    @inject(EnvVariablesServer) protected readonly envServer: EnvVariablesServer;
 
     protected lastNotation = 'd20';
+
+    async onStart(): Promise<void> {
+        await this.openSampleCampaignIfNoWorkspace();
+    }
+
+    /**
+     * The desktop app starts without a folder argument. If no workspace is open,
+     * open the user's copy of the sample campaign (seeded by the backend).
+     */
+    protected async openSampleCampaignIfNoWorkspace(): Promise<void> {
+        await this.workspaceService.roots;
+        if (this.workspaceService.opened) {
+            return;
+        }
+        const home = new URI(await this.envServer.getHomeDirUri());
+        const sample = home.resolve(SAMPLE_CAMPAIGN_HOME_PATH);
+        if (await this.fileService.exists(sample)) {
+            this.workspaceService.open(sample, { preserveWindow: true });
+        }
+    }
 
     async initializeLayout(): Promise<void> {
         const root = await this.campaign.root();

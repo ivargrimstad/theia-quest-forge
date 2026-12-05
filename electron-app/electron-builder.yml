@@ -1,0 +1,36 @@
+# Packages the Quest Forge desktop app. Everything the app needs is bundled
+# into lib/ by `theia build` (including native modules), so node_modules is
+# not shipped.
+appId: com.example.questforge
+productName: Quest Forge
+copyright: Quest Forge demo, built on the Eclipse Theia Platform
+
+directories:
+  buildResources: resources
+  output: dist
+
+files:
+  - package.json
+  - lib/**/*
+  - "!**/*.map"
+  - "!node_modules/**/*"
+
+# The sample campaign, copied to ~/Documents/Quest Forge on first launch
+extraResources:
+  - from: ../campaign
+    to: campaign
+
+asar: false
+npmRebuild: false
+
+mac:
+  category: public.app-category.role-playing-games
+  icon: resources/icon.png
+  target:
+    - target: dmg
+      arch: [arm64]
+  # Unsigned local build. Set an identity (and notarize) before distributing.
+  identity: null
+
+dmg:
+  title: Quest Forge

@@ -25,7 +25,8 @@
   "devDependencies": {
     "@types/react": "^19.3.3",
     "rimraf": "^6.0.0",
-    "typescript": "~5.6.0"
+    "typescript": "~5.6.0",
+    "@types/node": "^26.0.0"
   },
   "scripts": {
     "clean": "rimraf lib tsconfig.tsbuildinfo",
@@ -34,7 +35,8 @@
   },
   "theiaExtensions": [
     {
-      "frontend": "lib/browser/quest-forge-frontend-module"
+      "frontend": "lib/browser/quest-forge-frontend-module",
+      "backend": "lib/node/quest-forge-backend-module"
     }
   ],
   "type": "module"

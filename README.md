@@ -17,6 +17,26 @@ npm start            # http://localhost:3000 with campaign/ as the workspace
 To let other people on your network open it, for example an audience on their phones, run
 `npm start --workspace browser-app -- --hostname 0.0.0.0`.
 
+### Desktop app (macOS)
+
+```bash
+npm run build:electron        # compiles the extension and bundles the desktop app
+npm run start:electron        # runs the desktop app from the build
+npm run package:electron      # builds electron-app/dist/Quest Forge-0.1.0-arm64.dmg
+```
+
+The desktop app bundles the sample campaign. On first launch it copies it to
+`~/Documents/Quest Forge/The Great Breadcrumb Heist` and opens it. After that, it reopens the
+last workspace. The build is unsigned and only for local use. Before giving it to others, set
+a signing `identity` in [`electron-app/electron-builder.yml`](electron-app/electron-builder.yml)
+and notarize it, or Gatekeeper will block it on other Macs. Both apps keep their settings in
+`~/.quest-forge`.
+
+`npm install` doesn't download Electron itself. If `npm run start:electron` reports a missing
+Electron binary, run `node node_modules/electron/install.js` once.
+
+### AI setup
+
 For the `@NPC` agent you need an Anthropic API key. Either set
 `ai-features.anthropic.AnthropicApiKey` in Settings, or start the app with `ANTHROPIC_API_KEY`
 set and accept the consent prompt. The agent uses the `default/universal` model alias, which
@@ -63,6 +83,8 @@ Keyboard: `Cmd/Ctrl+Alt+R` rolls dice, and `Cmd/Ctrl+Alt+N` moves to the next tu
 quest-forge/     the Theia extension (ESM, TypeScript)
   src/common/    dice engine and .quest parser (no Theia dependencies)
   src/browser/   frontend contributions, widgets, the AI agent and tools
+  src/node/      backend contribution that seeds the sample campaign in the desktop app
 browser-app/     the Theia browser application (package.json is the app definition)
+electron-app/    the Theia desktop application and its electron-builder packaging
 campaign/        the sample workspace: sessions, party sheets and NPC dossiers
 ```
