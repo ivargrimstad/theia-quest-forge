@@ -22,7 +22,7 @@ To let other people on your network open it, for example an audience on their ph
 ```bash
 npm run build:electron        # compiles the extension and bundles the desktop app
 npm run start:electron        # runs the desktop app from the build
-npm run package:electron      # builds electron-app/dist/Quest Forge-0.1.0-arm64.dmg
+npm run package:electron      # builds the DMG in electron-app/dist/
 ```
 
 The desktop app bundles the sample campaign. On first launch it copies it to
@@ -37,10 +37,20 @@ Electron binary, run `node node_modules/electron/install.js` once.
 
 ### AI setup
 
-For the `@NPC` agent you need an Anthropic API key. Either set
-`ai-features.anthropic.AnthropicApiKey` in Settings, or start the app with `ANTHROPIC_API_KEY`
-set and accept the consent prompt. The agent uses the `default/universal` model alias, which
-resolves to Claude Opus 5.5.
+For the `@NPC` agent you need an Anthropic API key. Set it in one of these ways:
+
+- **Quest → Set Anthropic API Key…** in the app. It saves the key to your user settings.
+- Add it to `~/.quest-forge/settings.json` yourself (**Preferences: Open Settings (JSON)**):
+  ```json
+  { "ai-features.anthropic.AnthropicApiKey": "sk-ant-..." }
+  ```
+- Set `ANTHROPIC_API_KEY` and accept the consent prompt. A desktop app started from Finder or
+  the Dock doesn't see variables from your shell profile, so start it from a terminal in that case.
+
+The key is stored in plain text. Theia 1.77 hides AI settings from the Settings editor and moves
+them to the AI Configuration view in `@theia/ai-ide`. Quest Forge leaves that package out because
+it adds IDE coding agents, so use the options above instead. The agent uses the
+`default/universal` model alias, which resolves to Claude Opus 5.5.
 
 ## What's inside
 

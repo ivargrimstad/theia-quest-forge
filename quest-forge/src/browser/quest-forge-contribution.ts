@@ -1,6 +1,8 @@
 import { inject, injectable } from '@theia/core/shared/inversify';
 import { ApplicationShell, FrontendApplicationContribution, KeybindingContribution, KeybindingRegistry, QuickInputService } from '@theia/core/lib/browser';
 import { CommandContribution, CommandRegistry, MenuContribution, MenuModelRegistry, MessageService } from '@theia/core/lib/common';
+import { PreferenceScope, PreferenceService } from '@theia/core/lib/common/preferences';
+import { ANTHROPIC_API_KEY_PREF } from './ai-settings-note.js';
 import { EditorManager } from '@theia/editor/lib/browser';
 import { FileService } from '@theia/filesystem/lib/browser/file-service';
 import { WorkspaceService } from '@theia/workspace/lib/browser';
@@ -28,6 +30,7 @@ export class QuestForgeContribution implements FrontendApplicationContribution, 
     @inject(ApplicationShell) protected readonly shell: ApplicationShell;
     @inject(WorkspaceService) protected readonly workspaceService: WorkspaceService;
     @inject(EnvVariablesServer) protected readonly envServer: EnvVariablesServer;
+    @inject(PreferenceService) protected readonly preferences: PreferenceService;
 
     protected lastNotation = 'd20';
 
@@ -86,12 +89,38 @@ export class QuestForgeContribution implements FrontendApplicationContribution, 
             }
         });
         registry.registerCommand(QuestForgeCommands.SHOW_DICE_LOG, { execute: () => this.diceLog.show() });
+        registry.registerCommand(QuestForgeCommands.SET_ANTHROPIC_KEY, { execute: () => this.setAnthropicApiKey() });
+    }
+
+    /** Asks for the API key the @NPC agent needs and stores it in the user settings. */
+    protected async setAnthropicApiKey(): Promise<void> {
+        const hasKey = !!this.preferences.get<string>(ANTHROPIC_API_KEY_PREF);
+        const key = await this.quickInput.input({
+            title: 'Anthropic API Key',
+            prompt: (hasKey ? 'A key is already set. Enter a new one to replace it, or leave empty to remove it. ' : '')
+                + 'The key is saved in plain text in your user settings.',
+            placeHolder: 'sk-ant-…',
+            password: true,
+            ignoreFocusLost: true
+        });
+        if (key === undefined) {
+            return;
+        }
+        const value = key.trim();
+        if (!value && !hasKey) {
+            return;
+        }
+        await this.preferences.set(ANTHROPIC_API_KEY_PREF, value || undefined, PreferenceScope.User);
+        this.messages.info(value
+            ? 'Anthropic API key saved. Open the AI Chat and talk to an NPC.'
+            : 'Anthropic API key removed.');
     }
 
     registerMenus(menus: MenuModelRegistry): void {
         menus.registerSubmenu(QuestForgeMenus.QUEST, 'Quest');
         menus.registerMenuAction(QuestForgeMenus.DICE, { commandId: QuestForgeCommands.ROLL.id, order: 'a' });
         menus.registerMenuAction(QuestForgeMenus.DICE, { commandId: QuestForgeCommands.SHOW_DICE_LOG.id, order: 'b' });
+        menus.registerMenuAction(QuestForgeMenus.AI, { commandId: QuestForgeCommands.SET_ANTHROPIC_KEY.id, order: 'a' });
     }
 
     registerKeybindings(keybindings: KeybindingRegistry): void {

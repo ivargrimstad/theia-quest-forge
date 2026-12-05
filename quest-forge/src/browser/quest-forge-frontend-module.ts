@@ -1,6 +1,7 @@
 import { ContainerModule } from '@theia/core/shared/inversify';
 import { bindViewContribution, FrontendApplicationContribution, OpenHandler, WidgetFactory } from '@theia/core/lib/browser';
 import { CommandContribution, MenuContribution } from '@theia/core/lib/common';
+import { PreferenceContribution } from '@theia/core/lib/common/preferences';
 import { KeybindingContribution } from '@theia/core/lib/browser/keybinding';
 import { LanguageGrammarDefinitionContribution } from '@theia/monaco/lib/browser/textmate';
 import { Agent, bindToolProvider } from '@theia/ai-core/lib/common';
@@ -20,6 +21,7 @@ import { NpcAgent } from './npc/npc-agent.js';
 import { GetNpcDossierTool, GetPartyTool, ListNpcsTool, RollDiceTool } from './npc/npc-tools.js';
 import { PondThemeContribution } from './branding/pond-theme.js';
 import { QuestForgeContribution } from './quest-forge-contribution.js';
+import { AiSettingsNoteContribution } from './ai-settings-note.js';
 
 import '../../src/browser/style/index.css';
 
@@ -76,6 +78,8 @@ export default new ContainerModule(bind => {
     bindToolProvider(GetNpcDossierTool, bind);
     bindToolProvider(GetPartyTool, bind);
     bindToolProvider(RollDiceTool, bind);
+    bind(AiSettingsNoteContribution).toSelf().inSingletonScope();
+    bind(PreferenceContribution).toService(AiSettingsNoteContribution);
     bind(NpcAgent).toSelf().inSingletonScope();
     bind(Agent).toService(NpcAgent);
     bind(ChatAgent).toService(NpcAgent);

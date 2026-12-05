@@ -10,5 +10,6 @@ export namespace QuestForgeCommands {
     export const NEXT_TURN: Command = { id: 'questforge.initiative.next', category, label: 'Next Turn' };
     export const CLEAR_INITIATIVE: Command = { id: 'questforge.initiative.clear', category, label: 'Clear Initiative' };
     export const SHOW_INITIATIVE: Command = { id: 'questforge.initiative.show', category, label: 'Show Initiative Tracker' };
+    export const SET_ANTHROPIC_KEY: Command = { id: 'questforge.setAnthropicApiKey', category, label: 'Set Anthropic API Key…' };
     export const SHOW_DICE_LOG: Command = { id: 'questforge.diceLog.show', category, label: 'Show Dice Log' };
 }
