@@ -15,6 +15,15 @@ const PROVIDER = 'quest-forge';
 /** The tools are read-only (or roll dice), so they never need confirmation on stage. */
 const alwaysAllow = () => ({ action: 'allow' as const });
 
+/**
+ * Tool results are always returned as JSON text. Theia's Anthropic provider sends an
+ * array result as one text block per element and requires each element to be a
+ * string, so returning an array of objects makes the API reject the whole request.
+ */
+function json(value: unknown): string {
+    return JSON.stringify(value, undefined, 2);
+}
+
 function parseArgs(args: string): Record<string, string> {
     try {
         return args ? JSON.parse(args) : {};
@@ -37,7 +46,7 @@ export class ListNpcsTool implements ToolProvider {
             checkAutoAction: alwaysAllow,
             handler: async () => {
                 await this.campaign.ready();
-                return this.campaign.npcs.map(({ slug, name, tagline }) => ({ slug, name, tagline }));
+                return json(this.campaign.npcs.map(({ slug, name, tagline }) => ({ slug, name, tagline })));
             }
         };
     }
@@ -85,7 +94,7 @@ export class GetPartyTool implements ToolProvider {
             checkAutoAction: alwaysAllow,
             handler: async () => {
                 await this.campaign.ready();
-                return this.campaign.party.map(({ sheet }) => ({
+                return json(this.campaign.party.map(({ sheet }) => ({
                     name: sheet.name,
                     species: sheet.species,
                     calling: sheet.calling,
@@ -93,7 +102,7 @@ export class GetPartyTool implements ToolProvider {
                     hp: `${sheet.hp}/${sheet.maxHp}`,
                     abilities: Object.fromEntries(ABILITIES.map(a => [ABILITY_INFO[a].label, formatModifier(modifierFor(sheet.abilities[a]))])),
                     traits: sheet.traits
-                }));
+                })));
             }
         };
     }
@@ -126,7 +135,7 @@ export class RollDiceTool implements ToolProvider {
                 const { notation, who } = parseArgs(args);
                 const result = this.diceLog.roll(notation ?? '', who);
                 return result
-                    ? { total: result.total, rolls: result.rolls, critical: result.critical, fumble: result.fumble }
+                    ? json({ total: result.total, rolls: result.rolls, critical: result.critical, fumble: result.fumble })
                     : `"${notation}" is not valid dice notation.`;
             }
         };

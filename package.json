@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "theia-quest-forge",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Quest Forge: a duck-themed tabletop RPG workbench built on the Eclipse Theia Platform",
   "workspaces": [
     "quest-forge",
