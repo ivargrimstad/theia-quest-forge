@@ -1,0 +1,41 @@
+{
+  "name": "quest-forge",
+  "version": "0.1.0",
+  "description": "Quest Forge extensions: dice language, duck sheets, initiative tracker, encounter validator and the @npc agent",
+  "keywords": [
+    "theia-extension"
+  ],
+  "license": "EPL-2.0",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "dependencies": {
+    "@theia/ai-chat": "1.77.1",
+    "@theia/ai-core": "1.77.1",
+    "@theia/core": "1.77.1",
+    "@theia/editor": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/markers": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "@theia/monaco-editor-core": "1.108.201",
+    "@theia/output": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "rimraf": "^6.0.0",
+    "typescript": "~5.6.0"
+  },
+  "scripts": {
+    "clean": "rimraf lib tsconfig.tsbuildinfo",
+    "build": "tsc -b",
+    "watch": "tsc -w"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/quest-forge-frontend-module"
+    }
+  ],
+  "type": "module"
+}

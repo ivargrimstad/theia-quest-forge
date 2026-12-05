@@ -1,0 +1,45 @@
+{
+  "private": true,
+  "name": "browser-app",
+  "version": "0.1.0",
+  "theia": {
+    "target": "browser",
+    "frontend": {
+      "config": {
+        "applicationName": "Quest Forge",
+        "defaultTheme": "quest-forge-pond",
+        "preferences": {
+          "files.enableTrash": false,
+          "security.workspace.trust.enabled": false,
+          "workbench.colorTheme": "quest-forge-pond",
+          "ai-features.chat.defaultChatAgent": "questforge-npc"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@theia/ai-anthropic": "1.77.1",
+    "@theia/ai-chat": "1.77.1",
+    "@theia/ai-chat-ui": "1.77.1",
+    "@theia/ai-core": "1.77.1",
+    "@theia/core": "1.77.1",
+    "@theia/editor": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/markers": "1.77.1",
+    "@theia/messages": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "@theia/navigator": "1.77.1",
+    "@theia/output": "1.77.1",
+    "@theia/preferences": "1.77.1",
+    "@theia/workspace": "1.77.1",
+    "quest-forge": "0.1.0"
+  },
+  "devDependencies": {
+    "@theia/cli": "1.77.1"
+  },
+  "scripts": {
+    "build": "theia build --mode development",
+    "start": "theia start ../campaign --port 3000",
+    "watch": "theia build --watch --mode development"
+  }
+}

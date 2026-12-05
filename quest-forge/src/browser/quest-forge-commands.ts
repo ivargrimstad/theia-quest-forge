@@ -1,0 +1,14 @@
+import { Command } from '@theia/core/lib/common';
+
+const category = 'Quest Forge';
+
+export namespace QuestForgeCommands {
+    export const ROLL: Command = { id: 'questforge.roll', category, label: 'Roll Dice…' };
+    export const START_ENCOUNTER: Command = { id: 'questforge.startEncounter', category, label: 'Start Encounter' };
+    export const ADD_PARTY: Command = { id: 'questforge.initiative.addParty', category, label: 'Add Party to Initiative' };
+    export const ROLL_INITIATIVE: Command = { id: 'questforge.initiative.roll', category, label: 'Roll Initiative' };
+    export const NEXT_TURN: Command = { id: 'questforge.initiative.next', category, label: 'Next Turn' };
+    export const CLEAR_INITIATIVE: Command = { id: 'questforge.initiative.clear', category, label: 'Clear Initiative' };
+    export const SHOW_INITIATIVE: Command = { id: 'questforge.initiative.show', category, label: 'Show Initiative Tracker' };
+    export const SHOW_DICE_LOG: Command = { id: 'questforge.diceLog.show', category, label: 'Show Dice Log' };
+}
