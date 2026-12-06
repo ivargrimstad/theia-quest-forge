@@ -1,4 +1,4 @@
-# 🦆 Quest Forge
+# 🦆 Quest Forge for Eclipse Theia
 
 A game master's workbench for duck-themed tabletop role-playing games, built on the
 [Eclipse Theia Platform](https://theia-ide.org). It shows that Theia is a toolkit for
