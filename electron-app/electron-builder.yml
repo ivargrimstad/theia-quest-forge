@@ -3,7 +3,7 @@
 # not shipped.
 appId: com.example.questforge
 productName: Quest Forge
-copyright: Quest Forge demo, built on the Eclipse Theia Platform
+copyright: Copyright © 2026 Ivar Grimstad and others. Licensed under EPL-2.0.
 
 directories:
   buildResources: resources

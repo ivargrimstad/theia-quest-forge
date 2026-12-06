@@ -98,3 +98,11 @@ browser-app/     the Theia browser application (package.json is the app definiti
 electron-app/    the Theia desktop application and its electron-builder packaging
 campaign/        the sample workspace: sessions, party sheets and NPC dossiers
 ```
+
+## License
+
+Copyright (C) 2026 Ivar Grimstad and others.
+
+Quest Forge is licensed under the [Eclipse Public License 2.0](LICENSE)
+(`SPDX-License-Identifier: EPL-2.0`). This covers the source code, the sample campaign in
+`campaign/` and the icons.

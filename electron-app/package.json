@@ -4,6 +4,7 @@
   "productName": "Quest Forge",
   "version": "0.1.2",
   "description": "Quest Forge: a duck-themed tabletop RPG workbench built on the Eclipse Theia Platform",
+  "license": "EPL-2.0",
   "main": "lib/backend/electron-main.js",
   "theia": {
     "target": "electron",

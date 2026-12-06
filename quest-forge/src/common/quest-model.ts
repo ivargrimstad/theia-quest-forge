@@ -1,4 +1,13 @@
 // *****************************************************************************
+// Copyright (C) 2026 Ivar Grimstad and others.
+//
+// This program and the accompanying materials are made available under the
+// terms of the Eclipse Public License v. 2.0 which is available at
+// https://www.eclipse.org/legal/epl-2.0.
+//
+// SPDX-License-Identifier: EPL-2.0
+// *****************************************************************************
+
 // The Quest Forge campaign model and `.quest` file parser.
 //
 // A `.quest` file is lightweight markdown for game masters:
@@ -7,7 +16,6 @@
 //   foes: 4x Rat Bandit (threat 1/4), 1x Snapping Turtle (threat 2)
 //
 // plus dice notation (`d20+2`) and NPC mentions (`@madame-mallard`).
-// *****************************************************************************
 
 export const DUCK_SHEET_SUFFIX = '.duck.json';
 export const QUEST_EXTENSION = '.quest';

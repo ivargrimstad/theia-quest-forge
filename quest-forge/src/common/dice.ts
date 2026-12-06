@@ -1,9 +1,17 @@
 // *****************************************************************************
+// Copyright (C) 2026 Ivar Grimstad and others.
+//
+// This program and the accompanying materials are made available under the
+// terms of the Eclipse Public License v. 2.0 which is available at
+// https://www.eclipse.org/legal/epl-2.0.
+//
+// SPDX-License-Identifier: EPL-2.0
+// *****************************************************************************
+
 // Quest Forge dice engine.
 //
 // Supports classic notation (`d20`, `2d6+3`, `4d8-1`, `d%`) and the
 // infamous Quack Die (`dQ`, `3dQ`), a six-sided die with duck faces.
-// *****************************************************************************
 
 /** Matches dice notation anywhere in a line of text. */
 export const DICE_REGEX = /\b(\d{0,2})d(\d{1,3}|%|Q)(?:\s*([+-])\s*(\d{1,3}))?\b/g;
